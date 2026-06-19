@@ -1,0 +1,52 @@
+# 1. Security & Credentials (CRITICAL)
+.env
+*.env
+.env.*
+secrets.json
+keys.txt
+**/.openrouter.key
+
+# 2. PentAGI Internal Storage & Databases
+# Exclude local database storage engines to prevent committing gigabytes of raw data
+/data/
+/neo4j_data/
+/postgres_data/
+/clickhouse_data/
+/minio_data/
+/langfuse_data/
+/opt/pentagi/
+/opt/langfuse/
+
+# 3. Python Environment & Dependency Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.python-version
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# 4. OS Specific & IDE Files
+.DS_Store
+.DS_Store?
+ehthumbs.db
+Icon?
+Thumbs.db
+
+# IDE Settings
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 5. Whitelist Mandatory Submissions (Rule Exception)
+!model_selection.json
+!agent_execution_log.json
+!docker-compose.yml
+!*.pdf

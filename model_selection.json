@@ -1,0 +1,9 @@
+{
+  "id": "agent-2007assgmt",
+  "model": "openai/gpt-oss-120b:free",
+  "provider": "OpenRouter",
+  "input_cost": 0.00,
+  "output_cost": 0.00,
+  "context_window": 131072,
+  "justification": "This model configuration connects directly to OpenRouter using a personal account for the free-tier 'openai/gpt-oss-120b:free' model, maintaining an operational cost of exactly 0.00. The context window value of 131072 tokens represents the exact maximum ceiling of text (including input prompts, orchestration strategies, and raw terminal outputs) the model can hold in its active memory at any single moment. This deep context capacity ensures that verbose security scan logs are parsed seamlessly without truncation or memory loss."
+}

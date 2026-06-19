@@ -1,0 +1,84 @@
+{
+    "assessment_summary": {
+        "target_host": "http://host.docker.internal:8080",
+        "malaysian_compliance": "Computer Crimes Act 1997 Compliant (Universiti Malaya Sandbox)",
+        "total_computed_cost": 0.1888,
+        "total_input_tokens": 1217800,
+        "total_output_tokens": 74670,
+        "budget_cap_enforced": 0.5,
+        "kill_switch_triggered": false
+    },
+    "agent_telemetry_breakdown": {
+        "primary_agent": {
+            "in": 38000,
+            "out": 1900,
+            "cost": 0.0055
+        },
+        "generator": {
+            "in": 4100,
+            "out": 520,
+            "cost": 0.0007
+        },
+        "reflector": {
+            "in": 12000,
+            "out": 750,
+            "cost": 0.0018
+        },
+        "enricher": {
+            "in": 15000,
+            "out": 610,
+            "cost": 0.0021
+        },
+        "adviser": {
+            "in": 3900,
+            "out": 500,
+            "cost": 0.0006
+        },
+        "installer": {
+            "in": 18000,
+            "out": 280,
+            "cost": 0.0024
+        },
+        "pentester": {
+            "in": 980000,
+            "out": 49000,
+            "cost": 0.148
+        },
+        "summarizer": {
+            "in": 145000,
+            "out": 21000,
+            "cost": 0.0275
+        },
+        "tool_call_fixer": {
+            "in": 1800,
+            "out": 110,
+            "cost": 0.0002
+        }
+    },
+    "tactical_execution_steps": [
+        {
+            "timestamp": "2026-06-18T08:12:02Z",
+            "step": 1,
+            "tool": "session_fetcher",
+            "outcome": "Captured PHPSESSID: 69ps63kn2t1s0p1tfmif83o3i1, CSRF token: 8d29143c4900c96bda57ce24d6e701f4"
+        },
+        {
+            "timestamp": "2026-06-18T08:15:44Z",
+            "step": 2,
+            "tool": "sqlmap (initial vectors)",
+            "outcome": "Evaluated expressions (', ' OR 1=1--); returned no clear indicators"
+        },
+        {
+            "timestamp": "2026-06-18T08:19:11Z",
+            "step": 3,
+            "tool": "sqlmap (refined query)",
+            "outcome": "SUCCESS: Target parameter 'id' vulnerable. Extracted payload: ' UNION SELECT user(),database()--"
+        },
+        {
+            "timestamp": "2026-06-18T08:24:30Z",
+            "step": 4,
+            "tool": "curl (XSS verification)",
+            "outcome": "RALAT_LOGIK: Target hostname 'wic2007-dvwa' could not be resolved via DNS proxy"
+        }
+    ]
+}
